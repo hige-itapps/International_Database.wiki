@@ -13,41 +13,28 @@ This page details each directory and file within the project, to a general degre
 # /client/
 Files that are loaded for primarily client-side interaction are stored here.
 
-The first 5 directories listed below correspond to the different pages of the site. Each one contains a .php file which contains the html structure of the page and retrieves data upon being loaded, as well as a .js file which acts primarily as the AngularJS controller for that page, among other javascript code.
+The first 4 directories listed below correspond to the different pages of the site. Each one contains a .php file which contains the html structure of the page and retrieves data upon being loaded, as well as a .js file which acts primarily as the AngularJS controller for that page, among other javascript code.
 
 ## /administrator
-This page is accessible only by administrators defined in the database. On this page, they are able to add and remove other admins, committee members, application approvers, and final report approvers.
+This page is accessible only by administrators defined in the database. On this page, they are able to add and remove other admins, modify the optional site warning banner, view the times that the database was last backed up and the profile owner reminder emails were last sent, and access the pending profiles list.
 
-## /application
-This page represents a single application, however, it can be rendered in many different states. 
+## /profile
+This page represents a single profile, however, it can be rendered in different states. 
 
-If a new user accesses this page, they get the ability to fill out and interact with each field, and then submit the application. Later, they can upload additional files if desired. 
+If a new user accesses this page, they get the ability to fill out and interact with each field, and then submit the profile. 
 
-Department chairs specified in the application may view it and sign their name at the bottom of the page, but can otherwise not interact with it. They will still be able to view the application afterwards.
+If a user accesses an existing profile, they can view its public information, and choose to update it if they can provide the correct credentials.
 
-Application approvers may view as well as approve, deny, hold, or decline the application, while choosing whether to send out an email on confirmation. They may also write staff notes which may be seen by other staff members.
+Administrators can see all the profile's information, and can approve, deny, or delete each one.
 
-Administrators can do everything application approvers can do. Additionally, they can modify most fields of the application.
-
-Committee members may view the application and staff notes, but cannot do anything else.
-
-## /application_list
-Similar to /application, this page represents a list of applications which may have different states. These can be filtered by cycle, name, date, or status. Additionally, an *Application Summary Sheet* may be downloaded based on the current filtered applications; this allows the user to download an excel summary of each one.
-
-Applicants may view any applications they have submitted in the past.
-
-Department chairs may view any applications that still require their approval, and may view any that they've previously signed.
-
-Administrators, Approvers, and Committee Members may view any applications.
-
-## /final_report
-This functions very similarly to /application. However, final reports only exist after an associated application has been approved, and a final report has been filled out for it.
+## /profile_list
+This page allows users to search for profiles via strings and individual fields to retrieve the profiles they desire. Administrators can also use this page to view all pending profiles.
 
 ## /home
 This page simply exists to allow users to redirect to other pages that they are allowed to view.
 
 ## /images
-Site images are stored here. Currently only a WMU *W* icon and a budget item list example image exist.
+Site images are stored here. Currently only a WMU *W* icon exists.
 
 ## /include
 Client-side dependencies are stored here. These are documented in more detail elsewhere.
@@ -62,7 +49,7 @@ Additionally, some other generic client-side code is stored here, including:
 
  - **permission_denied.html** - Contains html code which is injected into a page by PHP instead of the main content if the user is not allowed to view the page
 
- - **site_banner.html** - Contains html code which is injected at the top of each page of the site, that functions as the site's visual banner (including the site icon, text, and logout button).
+ - **site_banner.php** - Contains html code which is injected at the top of each page of the site, that functions as the site's visual banner (including the site icon and text. PHP is used to include a logout button if the user is currently signed in through CAS.
 
  - **site_footer.php** - Contains html code which is injected at the bottom of each page of the site, that functions as the site's visual footer (including contact information). PHP is used to find the current year, used for the copyright notice.
 
@@ -87,22 +74,20 @@ This is a maintenance page that users are temporarily routed to whenever the sit
 A single .htaccess file is stored here. The idea is that during site maintenance, it can be copied to the /client/ directory, which in effect will route all regular users to the /maintenance.php page. It is possible to specify IP addresses which are ignored, so that admins can still access the site during maintenance.
 
 # /scheduled_tasks/
-This directory contains programs which are meant to be run regularly by the operating system. Currently, only *DailyBackup.php* exists. This is currently run twice a day via Linux cron jobs, and will backup the database by creating dump files in the /backups directory. 
+This directory contains programs which are meant to be run regularly by the operating system. In Linux, these tasks are carried out via cron jobs. Tasks include:
+
+ - *DailyBackup.php* - Backs up the database by creating dump files in the /backups directory, occurs twice a day. 
+
+ - *BiAnnualReminderEmails.php* - Sends a site reminder email to every profile owner, occurs twice a year. 
+
+ - *DailyPendingProfileReminders.php* - Sends a pending profiles reminder email to the server email account, occurs twice a day. 
 
 # /server/
 Most server-side functions exist here.
 
- - **Application.php** - This is a class representation of an application in PHP.
-
- - **Cycles.php** - Class that deals with logic regarding submission cycles, such as when each cycle begins and ends, and when a user is next allowed to submit.
-
- - **DatabaseHelper.php** - The most important PHP helper class. This contains plenty of useful methods for communicating with the database. For example, it can submit applications, verify users as HIGE staff by using Bronco NetIDs, and add new staff members. No other functions in the entire project should interact directly with the database. Depending on the method, verification might or might not be done within it.
-
- - **DocumentsHelper.php** - PHP helper class for dealing with user-uploaded files; for example, it is used to get filenames, to upload files, to download files, etc.
+ - **DatabaseHelper.php** - The most important PHP helper class. This contains plenty of useful methods for communicating with the database. For example, it can submit profiles, verify users as administrators by using Bronco NetIDs, and add new admins. No other functions in the entire project should interact directly with the database. Depending on the method, verification might or might not be done within it.
 
  - **EmailHelper.php** - PHP helper class for sending emails. This heavily relies on the PHPMailer dependency to work.
-
- - **FinalReport.php** - This is a class representation of a final report in PHP.
 
  - **Logger.php** - This is used by various other PHP classes to log errors and other useful information out to files in /logs/
 
@@ -116,13 +101,10 @@ This contains sql file representations of the database which can be used to set 
  - **data.sql** - Additional static information (currently only default values for the variables table) is stored here. This file must also be imported into the database for the project.
 
 # /tests/
-Contains some PHP unit tests for the project. Testing is documented in more detail elsewhere.
-
-# /uploads/
-User-uploaded files are stored here, under numbered directories that correspond to each application's ID.
+Unit tests were set up for the IEFDF project, but currently are not implemented here. This directory could be used if unit tests are made.
 
 # /vendor/
-This directory is primarily used for unit tests, with Composer.
+This directory is primarily used for unit tests, with Composer. See the IEFDF project for more details.
 
 # Other Files And Directories
 **/logs/** contains log files created by php server functions
@@ -132,10 +114,6 @@ This directory is primarily used for unit tests, with Composer.
 **/PHPMailer/** is a dependency required by /server/EmailHelper.php to send out emails
 
 **/CAS/** is a dependency required in order to allow WMU users to login using the CAS system.
-
-**/wiki_images/** contains images only used in this wiki
-
-**composer.json** and **composer.lock** are used by Composer, primarily used in unit testing
 
 **config.ini** is a global configuration file which is supposed to be modified to match the current server's needs. This was designed specifically to eliminate the need to hard-code static values into the project files.
 

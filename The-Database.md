@@ -34,5 +34,23 @@ At the time of writing, there are 16 tables in the database. These are listed be
  - **id [INT(11)] PK** – The proficiency level’s auto-incrementing ID.
  - **proficiency_level [VARCHAR(25)]** – The name of the proficiency level.
 
+**7. languages** – A static list of all the possible language choices that the user can choose from, obtained from https://github.com/Voles/MySQL-ISO-639-1-language-codes/blob/master/db.sql.
+ - **id [INT(11)] PK** – The language’s auto-incrementing ID.
+ - **name [VARCHAR(34)]** – The name of the language.
+ - **iso [VARCHAR(7)]** – The language's iso code (usually 2 characters)
+
+**8. regions** – A static list of all the possible region choices that the user can choose from.
+ - **id [INT(11)] PK** – The region's auto-incrementing ID.
+ - **region [VARCHAR(20)]** – The name of the region.
+
+**8. users** – Table of all profiles in the database.
+ - **id [INT(11)] PK** – The profile's auto-incrementing ID.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+ - **login_email [VARCHAR(254)]** – The WMU email of the profile owner.
+
 # Automatic Database Backups
 The production server is set to run the program /scheduled_tasks/DailyBackup.php twice a day, which creates a new SQL dump of all the data in the database(not including the schema itself) to the /backups/ directory each time. These backup files can be imported similarly to the schemas above, in case of an emergency. Only the backups from the last 24 hours are saved in /backups/; however, older backups can be found through the operating system's automated filesystem backups as well.

@@ -1,58 +1,34 @@
- - [All Users](#all-users)
- - [Applicants](#applicants)
- - [Department Chairs](#department-chairs)
- - [HIGE Staff](#hige-staff)
+ - [Public Users](#public-users)
+ - [Administrators](#administrators)
 
-This document exists to help explain the usage of this website for new users. It describes the various 'roles' of the site, from applicants to admins. It is assumed that you have already logged in through the Central Authentication Service and are on the homepage.
+This document exists to give a basic rundown of the site's functionality for both public users and admins. 
 
-# All Users
-Everyone should be able to access the homepage without any issues. From here, you will be presented with a list of links to various pages based on your permissions.
+# Public Users
+All users are able to access the site's main features from the homepage, without needing to log in. From here, non-admin users can access 2 options:
 
-Everyone can also access some variation of the application list, although new applicants will not immediately have this option. From here, you can see all the applications associated with you, which can be filtered by name, cycle, date, and status. Additionally, you can click the *Download Summary Sheet* button at the bottom of the page to download an excel file containing summarized details of all the currently filtered applications.
+## Database Search
+The first main public functionality of the site is the ability to search profiles that are already stored within the database. Upon clicking this link, users are brought to a search page, where they can begin a search.
 
-At the top of the page, you will see the site header, containing the site's icon and title. To the right, there are two buttons: *Home*, which simply redirects to the homepage, and *Logout*, which signs you out of CAS (although it is still recommended to close your browser afterwards).
+The initial search option is the 'basic search', where the user can specify strings to be searched for within any profiles' names, email addresses, affiliations, phone numbers, countries/territories, regions, areas, or languages. Strings are separated by spaces, and match any other strings that contain the full search string anywhere within it (ignoring capitalization). Also, placing double quotes around space-separated strings will consider them to be 1 string. Results that match any string will be returned (this is an OR search).
 
-# Applicants
-## New Applicants
-If it is your first time creating an application, or your first application was denied, you will be presented with a *Create Application* link. Click on this to start creating your new application.
+Example: if there is a user with the name 'John Smith', the searches 'John', 'john', 'abc smith', 'n', and '"n Smi"' will all match, while the strings 'Johnny', 'jon', and '"n Sre"' will all fail.
 
-You will need to fill in most of the fields in the application form, such as travel dates and budget information. If you forget to include some critical information, or try to submit invalid data, the system will display an error notification, and relevant error messages will render on your application below their associated fields.
+If the user clicks the 'advanced search' option, they gain the ability to search any combination of specific profile fields. Any fields searched for must appear in the result set (this is an AND search). Using this search, it is possible to find people who, for example, have earned a degree in Canada and can speak French.
 
-You may upload a proposal narrative and supporting documents as well. However, you will not be able to delete files after they are uploaded to the server, so make sure not to upload the wrong ones!
+Once the search has been confirmed, a list of profile cards will be presented to the user. If they did a basic search, each one will contain a summary of where the search terms were located within each profile. They may click the 'View Profile' button to visit a profile's specific page.
 
-Once the entire form is filled out with no errors, you can submit your application. A notification will pop up to let you know that your form successfully submitted and that your specified department chair was emailed to let them know to approve it, or if there was an error, it will tell you. If there was an error, you should report it to the system admin, otherwise you are done for now.
+Upon visiting a page, the profile's full (public) information is layed out for the visitor to see. The visitor may click the 'Edit Profile' button to initiate a profile edit, which requires the verification of a confirmation code to proceed. This process is the same as that of creating a new profile, described below.
 
-Your application will automatically be set to the *Pending* status, and will remain that way until HIGE staff approves, denies, or holds it.
+## Create A Profile
+The second main public functionality of the site is the ability to create a new profile to be inserted into the database. Upon clicking this link, users are brought to the 'Profile Confirmation' page. 
 
-## Returning Applicants
-If your most recent application was approved, then you must create a final report. Similar to before, you will be presented with a *Create Final Report* link, which will allow you to submit a final report for your initial application. This report works almost exactly the same as the application, but has fewer fields. Just like the application, it will receive *Pending* status initially, but will update once HIGE staff verifies it.
+From here, the user must enter a WMU email address that has not been used previously for another profile. Once entered, the user can press the 'Send Code' button, which will send a limited-time confirmation code to the specified address. Once this code is entered into the confirmation code box, the user can click 'Confirm Code', and upon success the screen will transform to a profile creation form.
 
-If you have already submitted an application in the past, and it was approved, then you will have to wait a certain amount of time before you can submit a new application; the *Create Application* button will not appear, and a message will be rendered notifying you of the next cycle you may apply for.
+This field consists of form inputs for each piece of information, which the user can specify as they wish. Upon completion, they can submit their application, which will be privately inserted into the database for administrator consideration.
 
-If there is only one cycle remaining before you are allowed to submit again, you may submit an application in advance. That is to say, you may create a new application with the *Next Cycle* option selected- that will be your only choice, as the option labeled *This Cycle* will not be selectable.
+# Administrators
+Administrators must log in through CAS, using the 'Admin Login' link in the site footer, in order to access their tools. After login (which also requires the admin's Bronco NetID to be specified in the database), they get a third link on the homepage they can choose, called the 'Administrator Page'.
 
-Regardless of the status of any of your applications, you can always review them later by clicking on the *List All Applications* link. You will not be able to modify any of the fields, but you can upload additional files.
+From here, admins can add and remove other administrators, can view the last time the database was backed up and reminder emails were sent out, and can save or remove a Site Warning message which, when specified, displays a warning that appears in a striped yellow banner at the top of all pages for all users. This can be used for when the admins want to schedule upcoming site maintenance, so that users can be aware of when the site will be down. Most importantly though, this page allows admins to view all pending profiles via a 'View Pending Profiles (X To Approve)' link at the top of the page.
 
-# Department Chairs
-Department chairs are notified once an application has been submitted with their email address specified as the applicant's department chair's address. Once you log into the system, you will have access to an *Approve Applications* link, which will specify the total number of applications you have to approve.
-
-By clicking the link, a list will appear with the applications waiting for your approval. To approve an application, just click on its link, scroll to the bottom, and type in your name. Then, just click the *Approve Application* button.
-
-At this point, you are still free to view the applications that have been associated with you, but you will be unable to modify anything.
-
-# HIGE Staff
-## Committee Members
-As a committee member, you have the ability to view all applications through the application list. You will also be able to view staff notes, which only other staff members can view. However, you won't be able to make any modifications to the applications.
-
-## Application Approvers
-As an application approver, you not only have the ability to view all applications, but you can also approve, deny, or hold them as well. In addition, you can write an email to be sent out to the applicant upon confirmation. If you are approving the application, you must specify an amount awarded as well. Additionally, you may decline the application on behalf of the applicant, which is appropriate for when they were awarded a grant but chose not to use it.
-
-You will also be able to create staff notes for yourself and other staff members to see in regards to the current application.
-
-## Final Report Approvers
-Similar to application approvers, final reports approvers can view all applications, and approve or hold final reports. This also allows you to send an email to the applicant upon confirmation. You may also access and modify staff notes for the current application.
-
-## Administrators
-Administrators can do everything the application approvers and final report approvers can do. In addition, they can modify fields of the applications & reports via an admin edit menu at the top of each page. Toggling this edit mode on will open each appropriate field to be modified while temporarily removing your ability to approve/deny/hold/decline. You can save any new changes or reload previously saved data in case you want to cancel. Additionally, you may fully delete any application, which will remove every piece of data for it (and any associated final report) besides any attached documents and the optional deletion email.
-
-Also, you can access the *Administrator Page*. From here, you can quickly assign and remove HIGE staff from various roles. The only thing you cannot do is remove yourself as an administrator. You can also set a 'Site Warning', which is a yellow striped warning message that appears on every page of the site while active, allowing you to warn users of temporary circumstances- such as an upcoming site maintenance period.
+This page functions identically to the public profile list page, except that it only shows pending profiles, as well as if they are 'New' or just an 'Update'd profile.

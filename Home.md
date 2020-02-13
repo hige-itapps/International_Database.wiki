@@ -1,1 +1,3 @@
-Welcome to the International Scholars Database wiki, please note that this project was largely built upon the base of the IEFDF project, and as such, much of the documentation found there is relevant here (see: https://github.com/hige-itapps/Grant_Management_System/wiki). That other wiki includes a few more relevant pages, like an explanation on how to update the server to newer versions of the project. Use the links on the right to view more specific documentation.
+Welcome to the International Scholars Database wiki, please note that this project was largely built upon the base of the IEFDF project, and as such, much of the documentation found there is relevant here (see: https://github.com/hige-itapps/Grant_Management_System/wiki). That other wiki includes a few more relevant pages, like an explanation on how to update the server to newer versions of the project. 
+
+Use the links on the right to view more specific documentation.
